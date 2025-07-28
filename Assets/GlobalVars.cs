@@ -1,6 +1,6 @@
 using UnityEngine;
 
-class Animal
+public abstract class Animal
 {
     public string name;
     public int age;
@@ -21,10 +21,19 @@ class Animal
         this.favoriteFood = favoriteFood;
     }
 
-    public virtual void DescribeEatingHabits()
+    public abstract void describeEatingHabits();
+
+    public virtual void Describe()
     {
         string info;
-        info = $"我叫{name}";
+        info = $"我叫{name}，";
+        Debug.Log(info);
+    }
+    
+    public void move()
+    {
+        string info;
+        info = $"父类的——动物的主要特征是会动";
         Debug.Log(info);
     }
 }
@@ -48,28 +57,29 @@ class HumanClass : Animal
         this.hight = hight;
     }
 
-    public override void DescribeEatingHabits()
+    public override void describeEatingHabits()
     {
         string info;
         info = $"推荐的菜品是: {favoriteFood}。";
-        base.DescribeEatingHabits();
         Debug.Log(info);
     }
 
+
     public void check()
     {
+        base.Describe();
         string info;
         if (age >= 18)
         {
-            info = $"我叫{name}，身高{hight}，今年{age}，什么都可以看。";
+            info = $"身高{hight}，今年{age}，什么都可以看。";
         }
         else if (age >= 16)
         {
-            info = $"我叫{name}，身高{hight}，今年{age}，大多可以看。";
+            info = $"身高{hight}，今年{age}，大多可以看。";
         }
         else
         {
-            info = $"我叫{name}，身高{hight}，今年{age}，什么都不能看。";
+            info = $"身高{hight}，今年{age}，什么都不能看。";
         }
         Debug.Log(info);
     }
@@ -88,11 +98,20 @@ class DogClass : Animal
         this.age = age;
     }
 
-    public override void DescribeEatingHabits()
+    public override void describeEatingHabits()
     {
+        base.Describe();
         string info;
         info = $"喜欢的食物是: {favoriteFood}。";
-        base.DescribeEatingHabits();
+        Debug.Log(info);
+    }
+
+    public void move(string w)
+    {
+        Debug.Log("进入子类");
+        base.move();
+        string info;
+        info = $"子类的——动物的主要特征是会动";
         Debug.Log(info);
     }
 }

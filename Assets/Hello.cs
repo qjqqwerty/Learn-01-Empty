@@ -182,14 +182,16 @@ public class Hello : MonoBehaviour
         #endregion
         #region 练习类
         HumanClass qqm = new("秋秋咪", 18, "枣馒头", 179);
+        qqm.move();
         qqm.check();
-        qqm.DescribeEatingHabits();
+        qqm.describeEatingHabits();
         HumanClass mmm = new("喵喵喵", 11, "棒棒糖", 164.5f);
         mmm.check();
-        mmm.DescribeEatingHabits();
+        mmm.describeEatingHabits();
 
         DogClass zeze = new("啧啧", 3, "大骨头");
-        zeze.DescribeEatingHabits();
+        zeze.describeEatingHabits();
+        zeze.move();
 
         #endregion
     }
