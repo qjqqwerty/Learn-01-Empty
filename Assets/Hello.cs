@@ -181,18 +181,30 @@ public class Hello : MonoBehaviour
 
         #endregion
         #region 练习类
-        HumanClass qqm = new("秋秋咪", 18, "枣馒头", 179);
-        qqm.move();
-        qqm.check();
-        qqm.describeEatingHabits();
-        HumanClass mmm = new("喵喵喵", 11, "棒棒糖", 164.5f);
-        mmm.check();
-        mmm.describeEatingHabits();
+        // HumanClass qqm = new("秋秋咪", 18, "枣馒头", 179);
+        // qqm.move();
+        // qqm.check();
+        // qqm.describeEatingHabits();
+        // HumanClass mmm = new("喵喵喵", 11, "棒棒糖", 164.5f);
+        // mmm.check();
+        // mmm.describeEatingHabits();
 
-        DogClass zeze = new("啧啧", 3, "大骨头");
-        zeze.describeEatingHabits();
-        zeze.move();
+        // DogClass zeze = new("啧啧", 3, "大骨头");
+        // zeze.describeEatingHabits();
+        // zeze.move();
 
+        #endregion
+        #region 练习里氏转换，类中类， Object类
+        Square rect_1  = new("绿色", 5);
+        Debug.Log(rect_1.GetInfo());
+        Oblong rect_2  = new("黄色", 5,5);
+        Debug.Log(rect_2.GetInfo());
+        OtherTriangle rect_3 = new("red", 3,4,5);
+        Debug.Log(rect_3.GetInfo());
+        IsoscelesTriangle rect_4 = new("red", 3,13);
+        Debug.Log(rect_4.GetInfo());
+        EquilateralTriangle rect_5 = new("red", 5);
+        Debug.Log(rect_5.GetInfo());
         #endregion
     }
     #region 其他函数

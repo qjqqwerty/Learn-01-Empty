@@ -65,6 +65,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\GlobalVars.cs" />
+    <Compile Include="Assets\ShapeClass.cs" />
     <Compile Include="Assets\Hello.cs" />
   </ItemGroup>
   <ItemGroup>

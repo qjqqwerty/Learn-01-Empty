@@ -37,7 +37,6 @@ public abstract class Animal
         Debug.Log(info);
     }
 }
-
 class HumanClass : Animal
 {
     public float hight;
@@ -185,3 +184,4 @@ enum Weekday
     ///</summary>
     Sunday
 }
+
