@@ -185,3 +185,17 @@ enum Weekday
     Sunday
 }
 
+namespace ShapeName
+{
+    enum ShapeType
+    {
+        Circle,
+        Square,
+        Oblong,
+        OtherTriangle,
+        IsoscelesTriangle,
+        EquilateralTriangle
+    }
+    }
+
+

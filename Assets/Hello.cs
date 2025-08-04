@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ShapeName;
 
 public class Hello : MonoBehaviour
 {
@@ -194,17 +195,21 @@ public class Hello : MonoBehaviour
         // zeze.move();
 
         #endregion
-        #region 练习里氏转换，类中类， Object类
-        Square rect_1  = new("绿色", 5);
-        Debug.Log(rect_1.GetInfo());
-        Oblong rect_2  = new("黄色", 5,5);
-        Debug.Log(rect_2.GetInfo());
-        OtherTriangle rect_3 = new("red", 3,4,5);
-        Debug.Log(rect_3.GetInfo());
-        IsoscelesTriangle rect_4 = new("red", 3,13);
-        Debug.Log(rect_4.GetInfo());
-        EquilateralTriangle rect_5 = new("red", 5);
-        Debug.Log(rect_5.GetInfo());
+        #region 练习里氏转换，类中类， Object类， 命名空间， 复习枚举和switch
+        // Square rect_1 = new("绿色", 5);
+        // // ToGetInfo(rect_1);
+        // Oblong rect_2 = new("黄色", 5, 6);
+        // // ToGetInfo(rect_2);
+        // ToGet面积(rect_2);
+        // OtherTriangle.isValid rect_3_0 = new(3, 4, 5);
+        // // Debug.Log(rect_3_0);
+        // OtherTriangle rect_3 = new("red", 3, 4, 5);
+        // // ToGetInfo(rect_3);
+        // IsoscelesTriangle rect_4 = new("蓝色", 6, 3);
+        // // ToGetInfo(rect_4);
+        // EquilateralTriangle rect_5 = new("白色", 5);
+        // // ToGetInfo(rect_5);
+
         #endregion
     }
     #region 其他函数
@@ -234,8 +239,40 @@ public class Hello : MonoBehaviour
             }
             totalIncome = Salary + bonusAmount;
             currentDate++;
-        }   
+        }
         return totalIncome;
+    }
+    public void ToGetInfo(Shape shape)
+    {
+        Debug.Log(shape.GetInfo());
+    }
+    public void ToGet面积(Shape shape)
+    {
+        switch (shape)
+        {
+            case Circle circle:
+                Debug.Log($"这是一个圆形，");
+                break;
+            case Square square:
+                Debug.Log($"这是一个正方形，");
+                break;
+            case Oblong oblong:
+                Debug.Log($"这是一个长方形，");
+                break;
+            case OtherTriangle otherTriangle:
+                Debug.Log($"这是一个一般三角形，");
+                break;
+            case IsoscelesTriangle isoscelesTriangle:
+                Debug.Log($"这是一个等腰三角形，");
+                break;
+            case EquilateralTriangle equilateralTriangle:
+                Debug.Log($"这是一个等边三角形，");
+                break;
+            default:
+                Debug.LogWarning("未知的形状类型！");
+                break;
+        }
+        Debug.Log($"面积是: {shape.CollectionsArea()}");
     }
     #endregion
 }
