@@ -200,16 +200,28 @@ public class Hello : MonoBehaviour
         // // ToGetInfo(rect_1);
         // Oblong rect_2 = new("黄色", 5, 6);
         // // ToGetInfo(rect_2);
-        // ToGet面积(rect_2);
+        // ToGetArea(rect_2);
         // OtherTriangle.isValid rect_3_0 = new(3, 4, 5);
-        // // Debug.Log(rect_3_0);
+        // Debug.Log(rect_3_0);
         // OtherTriangle rect_3 = new("red", 3, 4, 5);
-        // // ToGetInfo(rect_3);
+        // ToGetInfo(rect_3);
         // IsoscelesTriangle rect_4 = new("蓝色", 6, 3);
-        // // ToGetInfo(rect_4);
+        // ToGetInfo(rect_4);
         // EquilateralTriangle rect_5 = new("白色", 5);
-        // // ToGetInfo(rect_5);
-
+        // ToGetInfo(rect_5);
+        #endregion
+        #region 练习接口
+        // DogClass zeze = new("啧啧", 3, "大骨头");
+        // OtherTriangle rect_3 = new("red", 3, 4, 5);
+        // UseInterfaceGetInfo(zeze);
+        // UseInterfaceGetInfo(rect_3);
+        #endregion
+        #region 练习属性
+        Student student = new("秋秋咪", 18, 99, 79);
+ 
+        Debug.Log(student);
+        student.ChangeStudent("喵喵喵", 88, 77, 66);
+        Debug.Log(student);
         #endregion
     }
     #region 其他函数
@@ -246,7 +258,7 @@ public class Hello : MonoBehaviour
     {
         Debug.Log(shape.GetInfo());
     }
-    public void ToGet面积(Shape shape)
+    public void ToGetArea(Shape shape)
     {
         switch (shape)
         {
@@ -273,6 +285,11 @@ public class Hello : MonoBehaviour
                 break;
         }
         Debug.Log($"面积是: {shape.CollectionsArea()}");
+    }
+
+    public void UseInterfaceGetInfo(IGetinfo i)
+    {
+        Debug.Log(i.GetInfo());
     }
     #endregion
 }

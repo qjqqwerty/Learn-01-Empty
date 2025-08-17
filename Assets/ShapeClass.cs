@@ -250,7 +250,7 @@ namespace ShapeName
             return $"{base.GetInfo()}, 这是一个等边三角形";
         }
     }
-    public class OtherTriangle : Triangle
+    public class OtherTriangle : Triangle, IGetinfo
 {
     public OtherTriangle(string color, double SideA, double SideB, double SideC)
         : base(color, SideA, SideB, SideC)

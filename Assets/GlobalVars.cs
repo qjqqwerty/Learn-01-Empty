@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public abstract class Animal
 {
@@ -23,6 +24,13 @@ public abstract class Animal
 
     public abstract void describeEatingHabits();
 
+    public virtual string GetInfo()
+    {
+        string info;
+        info = $"我叫{name}，";
+        return info;
+    }
+    
     public virtual void Describe()
     {
         string info;
@@ -83,7 +91,7 @@ class HumanClass : Animal
         Debug.Log(info);
     }
 }
-class DogClass : Animal
+class DogClass : Animal, IGetinfo
 {
     public DogClass(string name, int age, string favoriteFood) : base(name, age, favoriteFood)
     {
@@ -185,6 +193,92 @@ enum Weekday
     Sunday
 }
 
+public class Student
+{
+    private string name;
+    private double chinese;
+    private double math;
+    private double english;
+    private bool isBatchUpdating;
+    private string Name
+    {
+        get { return name; }
+        set
+        {
+            name = value;
+        }
+    }
+    public double Chinese
+    {
+        get { return chinese; }
+        set
+        {
+            if (!isBatchUpdating)
+            {
+                Debug.Log($"有人更新了学生信息，语文成绩：{value}");
+            }
+            chinese = value;
+        }
+    }
+    public double MathScore
+    {
+        get { return math; }
+        set
+        {
+            if (!isBatchUpdating)
+            {
+                Debug.Log($"有人更新了学生信息，数学成绩：{value}");
+            }
+            math = value;
+        }
+    }
+    public double English
+    {
+        get { return english; }
+        set
+        {
+            if (!isBatchUpdating)
+            {
+                Debug.Log($"有人更新了学生信息，英语成绩：{value}");
+            }
+            english = value;
+        }
+    }
+
+    public void ChangeStudent(string name, double chinese, double math, double english)
+    {
+        
+        try
+        {
+            Name = name;
+            Debug.Log($"有人更新了学生信息，名称：{Name}，语文成绩：{Chinese}，数学成绩：{MathScore}，英语成绩：{English}");
+            isBatchUpdating = true;
+            Chinese = chinese;
+            MathScore = math;
+            English = english;
+        }
+        finally
+        {
+            // 确保标志位被重置
+            isBatchUpdating = false;
+        }
+    }
+
+    public Student(string name, double chinese, double math, double english)
+    {
+        this.name = name;
+        this.chinese = chinese;
+        this.math = math;
+        this.english = english;
+    }
+
+    public double GetHighestScore() => 
+        Math.Max(Chinese, Math.Max(MathScore, English));
+    
+    public override string ToString() =>
+        $"{Name}: 语文{Chinese}, 数学{MathScore}, 英语{English}, 最高分{GetHighestScore()}";
+}
+
 namespace ShapeName
 {
     enum ShapeType
@@ -196,6 +290,10 @@ namespace ShapeName
         IsoscelesTriangle,
         EquilateralTriangle
     }
-    }
+}
 
 
+public interface IGetinfo
+{
+    string GetInfo();
+}
